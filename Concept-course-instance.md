@@ -17,19 +17,21 @@ belongs to one instance only:
 - its two services and their log files (see [[Concept-server-services]]);
 - its two web paths, such as `/pml` and `/pml-admin` (see [[Concept-reverse-proxy]]).
 
-On the server each instance has a folder,
-`/srv/lecture-bot-instances/<course>/` in the current proposal (the name is
-under discussion in [PR #19](https://github.com/opherdonchin/lecture-bot/pull/19)).
+On the server the code lives in `/srv/lecture-bot/code/`, and each
+instance has a folder `/srv/lecture-bot/instances/<course>/`.
 
 **The fallback hazard.** The app reads its settings in two steps: first the
 settings its service was given (the instance's `instance.env`), then, for any
-setting still missing, a file called `.env` in the code folder. Today that
-`.env` belongs to Statistics. So an `instance.env` that forgets, say,
-`DATABASE_URL` would silently make PML write to the Statistics database.
-For now the guard is a test that checks the example settings file lists every
-setting. The planned fix (PR 2b of
-[#16](https://github.com/opherdonchin/lecture-bot/issues/16)) is to stop the
-app falling back at all.
+setting still missing, a file called `.env` in the folder it runs from, and
+finally a built-in default. If that folder held one course's `.env`, an
+instance that forgot a setting, say `DATABASE_URL`, would silently use that
+course's database. So the code folder has **no** `.env` at all, and a test
+checks that every example `instance.env` lists every setting, keeps its paths
+inside its own folder, and shares no port, path or service with another
+course. The remaining gap is that a missing setting falls back to a built-in
+default inside the code folder; PR 2b of
+[#16](https://github.com/opherdonchin/lecture-bot/issues/16) makes the app
+refuse to start instead.
 
 ## Why we need it
 
@@ -39,8 +41,8 @@ Upgrading the code once upgrades every course.
 
 ## Where it appears
 
-- Example settings for PML: `deploy/instances/pml.env.example`.
-- How to add one: runbook section 24, `docs/deployment_ubuntu.md`.
+- Example settings: `deploy/instances/statistics.env.example` and `deploy/instances/pml.env.example`.
+- How to add one: runbook Part 2, `docs/deployment_ubuntu.md`.
 - Scope: [#16](https://github.com/opherdonchin/lecture-bot/issues/16).
 
 ## Sources

@@ -36,8 +36,8 @@ course:
 
 | You start | `%i` becomes | It reads settings from |
 |---|---|---|
-| `lecture-bot@pml` | `pml` | `/srv/lecture-bot-instances/pml/instance.env` |
-| `lecture-bot@statistics` | `statistics` | `/srv/lecture-bot-instances/statistics/instance.env` |
+| `lecture-bot@pml` | `pml` | `/srv/lecture-bot/instances/pml/instance.env` |
+| `lecture-bot@statistics` | `statistics` | `/srv/lecture-bot/instances/statistics/instance.env` |
 
 Adding a course then needs no new unit file, just a new settings folder.
 

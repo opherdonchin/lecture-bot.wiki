@@ -45,10 +45,11 @@ Before moving, the script refuses to run if:
 previous commit before each deploy, and
 `pixi run publish-prod -- --revision <commit>` returns the server to it.
 
-**Tags** are human-readable names attached to commits, such as `v0.1.0`. A
-tag would let you say "roll back to v0.1.0" instead of a commit code. They
-are optional: see the open question in
-[PR #19](https://github.com/opherdonchin/lecture-bot/pull/19).
+**Tags** are human-readable names attached to commits, marking releases:
+`v0.2` is the first deployment and `v0.3.0` what Statistics ran at the end
+of the 2026 spring semester. `--revision v0.3.0` deploys or rolls back to a
+tag. How releases are scoped and tagged is proposed in
+[#20](https://github.com/opherdonchin/lecture-bot/issues/20).
 
 ## Why we need it
 
@@ -60,7 +61,7 @@ gives all three; copying files from a laptop gives none of them reliably.
 
 - The deploy script: `scripts/publish_production.sh`, run as
   `pixi run publish-prod` (see [[Guide-scripts-and-tasks]]).
-- Runbook section 23, `docs/deployment_ubuntu.md`.
+- Runbook Part 3, `docs/deployment_ubuntu.md`.
 - The services restarted after a deploy: [[Concept-server-services]].
 
 ## Sources
