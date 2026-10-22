@@ -15,6 +15,7 @@ page to `understood`. See the [[Status-board]] for every page's status.
 - [[Concept-reverse-proxy]]: ports, nginx and how browser paths reach the apps.
 - [[Concept-deploying-with-git]]: commits, working tree, fast-forward deploys, rollback, tags.
 - [[Concept-code-checkout]]: what a checkout is, and why the server's is only ever moved to reviewed versions.
+- [[Concept-tutor-json-replies]]: how the tutor's replies are structured, and why some fail to parse.
 - [[Concept-course-instance]]: one course's settings, data and services, sharing one code checkout.
 
 ## Process
