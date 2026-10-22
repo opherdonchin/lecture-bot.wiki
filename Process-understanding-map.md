@@ -1,7 +1,7 @@
 | | |
 |---|---|
 | **Kind** | process |
-| **Status** | draft |
+| **Status** | understood |
 
 ## What this wiki is
 
