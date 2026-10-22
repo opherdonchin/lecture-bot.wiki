@@ -49,7 +49,7 @@ previous commit before each deploy, and
 `v0.2` is the first deployment and `v0.3.0` what Statistics ran at the end
 of the 2026 spring semester. `--revision v0.3.0` deploys or rolls back to a
 tag. How releases are scoped and tagged is proposed in
-[#20](https://github.com/opherdonchin/lecture-bot/issues/20).
+[scope issue #20](https://github.com/opherdonchin/lecture-bot/issues/20).
 
 ## Why we need it
 

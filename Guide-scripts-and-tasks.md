@@ -32,13 +32,13 @@ commit `27ad1bd`. They are a map, not a specification.
 | Task | Script | What it does |
 |---|---|---|
 | `pixi run publish-prod` | `publish_production.sh` | Deploy merged `main` to the server and restart the courses ([[Concept-deploying-with-git]]). Rewritten in [PR #19](https://github.com/opherdonchin/lecture-bot/pull/19). |
-| `pixi run sync-dev` | `sync_dev_environment.sh` | Copy production data (database, lectures, logs) to this machine for local testing. Also copies server `docs/` and `prompts/` into the repository, which PR 2c will remove. |
+| `pixi run sync-dev` | `sync_dev_environment.sh` | Copy production data (database, lectures, logs) to this machine for local testing. Also copies server `docs/` and `prompts/` into the repository, which [scope issue #16, PR 2c](https://github.com/opherdonchin/lecture-bot/issues/16#user-content-pr-2c) will remove. |
 
 ## Preparing lectures
 
 | Script | What it does |
 |---|---|
-| `convert_pptx_to_md.py`, `convert_ipynb_to_md.py`, `convert_vtt_to_md.py`, `convert_qmd_to_md.py` | Turn slides, notebooks, Zoom transcripts and Quarto handouts into the markdown the tutor reads. Scope [#18](https://github.com/opherdonchin/lecture-bot/issues/18) makes these a format-keyed family. |
+| `convert_pptx_to_md.py`, `convert_ipynb_to_md.py`, `convert_vtt_to_md.py`, `convert_qmd_to_md.py` | Turn slides, notebooks, Zoom transcripts and Quarto handouts into the markdown the tutor reads. [Scope issue #18](https://github.com/opherdonchin/lecture-bot/issues/18) makes these a format-keyed family. |
 | `build_lecture_package.py` | Build a lecture folder's markdown files from its sources, and optionally generate the minutes and rubric with OpenAI. |
 | `generate_lecture_artifacts.py` | The OpenAI calls that generate minutes and rubrics; used by the build. |
 
@@ -61,8 +61,7 @@ commit `27ad1bd`. They are a map, not a specification.
 | `grade_moodle.py` | The older single-ZIP version (`pixi run grade-moodle`). |
 
 The export and listing scripts read the database and lectures from the code
-folder rather than from an instance's settings; PR 2b of
-[#16](https://github.com/opherdonchin/lecture-bot/issues/16) fixes that.
+folder rather than from an instance's settings; [scope issue #16, PR 2b](https://github.com/opherdonchin/lecture-bot/issues/16#user-content-pr-2b) fixes that.
 
 ## HILD tooling
 

@@ -20,7 +20,7 @@ belongs to one instance only:
 On the server the code lives in the [[Concept-code-checkout]] `/srv/lecture-bot/code/`, and each
 instance has a folder `/srv/lecture-bot/instances/<course>/`.
 
-**Why every setting is listed.** Each course's `instance.env` sets every setting explicitly, with paths inside its own folder. The code checkout has no settings file of its own (see [[Concept-code-checkout]]), so no course can pick up another's settings; a missing setting would fall back to a built-in default, which PR 2b of [#16](https://github.com/opherdonchin/lecture-bot/issues/16) turns into a startup error. Meanwhile a test checks that the example settings of every course are complete and share no folder, port, web path or service with another course.
+**Why every setting is listed.** Each course's `instance.env` sets every setting explicitly, with paths inside its own folder. The code checkout has no settings file of its own (see [[Concept-code-checkout]]), so no course can pick up another's settings; a missing setting would fall back to a built-in default, which [scope issue #16, PR 2b](https://github.com/opherdonchin/lecture-bot/issues/16#user-content-pr-2b) turns into a startup error. Meanwhile a test checks that the example settings of every course are complete and share no folder, port, web path or service with another course.
 
 ## Why we need it
 
@@ -32,9 +32,9 @@ Upgrading the code once upgrades every course.
 
 - Example settings: `deploy/instances/statistics.env.example` and `deploy/instances/pml.env.example`.
 - How to add one: runbook Part 2, `docs/deployment_ubuntu.md`.
-- Scope: [#16](https://github.com/opherdonchin/lecture-bot/issues/16).
+- Scope: [scope issue #16](https://github.com/opherdonchin/lecture-bot/issues/16).
 
 ## Sources
 
-- Scope [#16](https://github.com/opherdonchin/lecture-bot/issues/16) and
+- [Scope issue #16](https://github.com/opherdonchin/lecture-bot/issues/16) and
   [PR #19](https://github.com/opherdonchin/lecture-bot/pull/19).
