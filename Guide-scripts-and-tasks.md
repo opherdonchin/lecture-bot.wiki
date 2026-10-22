@@ -1,7 +1,7 @@
 | | |
 |---|---|
 | **Kind** | guide |
-| **Status** | draft |
+| **Status** | understood |
 
 ## What this guide covers
 
