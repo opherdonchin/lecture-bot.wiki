@@ -4,6 +4,7 @@
 - [[Concept-server-services]]
 - [[Concept-reverse-proxy]]
 - [[Concept-deploying-with-git]]
+- [[Concept-accounts-and-permissions]]
 - [[Concept-code-checkout]]
 - [[Concept-course-instance]]
 - [[Concept-tutor-json-replies]]
