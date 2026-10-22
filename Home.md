@@ -6,7 +6,7 @@ whether the researcher has confirmed them. It is not authoritative; the
 repository is. The rules for the map are in
 [HILD/process.md](https://github.com/opherdonchin/lecture-bot/blob/main/HILD/process.md#understanding-map).
 
-Each page starts with its **kind** and **status**. Only the researcher sets a
+Each page starts with its **kind** and **status**; [[Process-understanding-map]] explains what they mean and how you change them. Only the researcher sets a
 page to `understood`. See the [[Status-board]] for every page's status.
 
 ## Concepts
@@ -14,7 +14,12 @@ page to `understood`. See the [[Status-board]] for every page's status.
 - [[Concept-server-services]]: services, systemd, template units, sudoers.
 - [[Concept-reverse-proxy]]: ports, nginx and how browser paths reach the apps.
 - [[Concept-deploying-with-git]]: commits, working tree, fast-forward deploys, rollback, tags.
+- [[Concept-code-checkout]]: what a checkout is, and why the server's is only ever moved to reviewed versions.
 - [[Concept-course-instance]]: one course's settings, data and services, sharing one code checkout.
+
+## Process
+
+- [[Process-understanding-map]]: page kinds, statuses, and how to change a status.
 
 ## Guides
 

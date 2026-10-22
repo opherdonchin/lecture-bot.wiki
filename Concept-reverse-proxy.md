@@ -34,6 +34,14 @@ upload the admin app accepts (250 MB).
 Each app is told its **root path** (`/pml`, say) so that the links it puts in
 its pages include that prefix and keep going through nginx to the same app.
 
+## Why fixed ports, rather than ports chosen at start-up?
+
+Each course's ports are written in its `instance.env` (Statistics 8000/8001, PML 8002/8003), and nginx's configuration repeats them. Choosing ports automatically when systemd starts a service sounds tidier, but then nginx would not know where to send `/pml/` requests. Something would have to tell it after every start. That something is called **service discovery**, a registry or a proxy that watches services come and go (Consul, or Traefik with Docker, or Kubernetes). It is standard where many copies of services start and stop on their own, and it is a whole extra system to run.
+
+For a small, fixed set of services behind one nginx, the standard practice is the one used here: **assign each service its port in configuration, once**. The cost is keeping the numbers unique, which the instance-example tests check automatically.
+
+A common refinement removes the numbers altogether: each app listens on a **Unix socket**, a file such as `/run/lecture-bot/pml-student.sock`, and nginx forwards to that file instead of to a port. The file name follows from the instance name, so there is nothing to allocate or collide, and file permissions control who can connect. Lecture-bot could switch to sockets later with small changes to the serve scripts, the unit files and the nginx example. It was not done in v0.4, so that the migration changes as little as possible.
+
 ## Why we need it
 
 It lets several apps share one web address, keeps the apps themselves off the

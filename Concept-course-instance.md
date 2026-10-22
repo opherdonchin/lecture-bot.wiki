@@ -17,21 +17,10 @@ belongs to one instance only:
 - its two services and their log files (see [[Concept-server-services]]);
 - its two web paths, such as `/pml` and `/pml-admin` (see [[Concept-reverse-proxy]]).
 
-On the server the code lives in `/srv/lecture-bot/code/`, and each
+On the server the code lives in the [[Concept-code-checkout]] `/srv/lecture-bot/code/`, and each
 instance has a folder `/srv/lecture-bot/instances/<course>/`.
 
-**The fallback hazard.** The app reads its settings in two steps: first the
-settings its service was given (the instance's `instance.env`), then, for any
-setting still missing, a file called `.env` in the folder it runs from, and
-finally a built-in default. If that folder held one course's `.env`, an
-instance that forgot a setting, say `DATABASE_URL`, would silently use that
-course's database. So the code folder has **no** `.env` at all, and a test
-checks that every example `instance.env` lists every setting, keeps its paths
-inside its own folder, and shares no port, path or service with another
-course. The remaining gap is that a missing setting falls back to a built-in
-default inside the code folder; PR 2b of
-[#16](https://github.com/opherdonchin/lecture-bot/issues/16) makes the app
-refuse to start instead.
+**Why every setting is listed.** Each course's `instance.env` sets every setting explicitly, with paths inside its own folder. The code checkout has no settings file of its own (see [[Concept-code-checkout]]), so no course can pick up another's settings; a missing setting would fall back to a built-in default, which PR 2b of [#16](https://github.com/opherdonchin/lecture-bot/issues/16) turns into a startup error. Meanwhile a test checks that the example settings of every course are complete and share no folder, port, web path or service with another course.
 
 ## Why we need it
 
