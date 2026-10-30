@@ -30,7 +30,7 @@ The [generator](https://github.com/opherdonchin/lecture-bot/blob/367b789910a254a
 
 ## What neither contract covers
 
-Neither says what is inside the lecture material. The backend contract only [names `rubric_text` and `lecture_context` as inputs](https://github.com/opherdonchin/lecture-bot/blob/367b789910a254a8bf050e5fb4988c19b0fb2c86/docs/backend_tutor_contract.md#L50-L51), and the specification contract [leaves it to a specification](https://github.com/opherdonchin/lecture-bot/blob/367b789910a254a8bf050e5fb4988c19b0fb2c86/docs/tutor_specification_contract.md#L196) to say how inputs are used, if it wants to.
+Neither says what is inside the lecture material. The backend contract only [names `rubric_text` and `lecture_context` as inputs](https://github.com/opherdonchin/lecture-bot/blob/367b789910a254a8bf050e5fb4988c19b0fb2c86/docs/backend_tutor_contract.md#L50-L51), and the specification contract [leaves it to a specification](https://github.com/opherdonchin/lecture-bot/blob/367b789910a254a8bf050e5fb4988c19b0fb2c86/docs/tutor_specification_contract.md#L212) to say how inputs are used, if it wants to.
 
 This did not matter while lecture-bot's own pipeline produced the material. It matters once local agents do ([scope issue #40](https://github.com/opherdonchin/lecture-bot/issues/40)), because they have to know what the prompt expects.
 
