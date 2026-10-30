@@ -24,11 +24,11 @@ Four layers decide this, and only the first is enforced in full.
 | Layer | What it decides | Where it is written | Who decided | What enforces it |
 |---|---|---|---|---|
 | Code | Which files must exist | [`load_lecture_package`](https://github.com/opherdonchin/lecture-bot/blob/40eea206f12a07a5b72c5b0a21810c85f16dccce/app/lecture_loader.py#L44-L99) | Lecture-bot's code | The student app, when it loads a lecture |
-| Brief format | The sections a PML brief must have | [`docs/lecture_brief_format.md`](https://github.com/opherdonchin/lecture-bot/blob/40eea206f12a07a5b72c5b0a21810c85f16dccce/docs/lecture_brief_format.md) | Drafted by an agent under [scope issue #31](https://github.com/opherdonchin/lecture-bot/issues/31); accepted by the researcher in [PR #32](https://github.com/opherdonchin/lecture-bot/pull/32) (version 1) and [PR #37](https://github.com/opherdonchin/lecture-bot/pull/37) (version 2) | Only the topic headings and Importance lines, by `check-lecture` ([PR #41](https://github.com/opherdonchin/lecture-bot/pull/41), not yet merged) |
-| Course recipe | Where a course's sources are and what it emphasises | `~/lecture-bot-instances/<course>/lecture_recipe.md` (private) | Written by an agent under [scope issue #40](https://github.com/opherdonchin/lecture-bot/issues/40); the researcher owns it | Nothing |
+| [Lecture package contract](https://github.com/opherdonchin/lecture-bot/blob/fa32a6cdfeec8018b4ddaf21b7c6d11e0e09cbc5/docs/lecture_package_contract.md) | The sort of information a tutor expects about a lecture (proposed in [PR #44](https://github.com/opherdonchin/lecture-bot/pull/44), not yet merged) | `docs/lecture_package_contract.md`, which replaces the earlier brief format document | Drafted by agents ([PR #32](https://github.com/opherdonchin/lecture-bot/pull/32), [PR #37](https://github.com/opherdonchin/lecture-bot/pull/37), [PR #44](https://github.com/opherdonchin/lecture-bot/pull/44)); the researcher approved its design in [scope issue #43](https://github.com/opherdonchin/lecture-bot/issues/43) | Agents read it when preparing a prompt or a package. `check-lecture` compares the format each one declares, not the content |
+| Course recipe | Where a course's sources are and what it emphasises, not the package's structure | `~/lecture-bot-instances/<course>/lecture_recipe.md` (private) | Written by an agent under [scope issue #40](https://github.com/opherdonchin/lecture-bot/issues/40); the researcher owns it | Nothing |
 | The lecture itself | Its topics, their importance, what the tutor teaches and how it scores | That lecture's `rubric.md` | The agent, reading the sources; then the researcher | The researcher's review |
 
-**So lecture-bot's code does not judge content.** A package with well-formed headings and poor content passes every check, and the tutor will use it. The researcher's review is the only check on content. No decision record states this division yet.
+**So lecture-bot's code does not judge content.** A package with well-formed headings and poor content passes every check, and the tutor will use it. The researcher's review is the only check on content, which the researcher has accepted. [Decision 0002](https://github.com/opherdonchin/lecture-bot/pull/45), not yet merged, records this.
 
 ## How a brief becomes a session
 
@@ -44,18 +44,19 @@ A topic in a brief starts like this:
 
 ```markdown
 ### T2. Core result
-- **Importance:** core
+#### Teach
+...
 ```
 
 - **`### T<n>. <name>`** is the required heading. [`parse_rubric_topics`](https://github.com/opherdonchin/lecture-bot/blob/40eea206f12a07a5b72c5b0a21810c85f16dccce/app/bot_engine.py#L412-L428) reads the ID and name from it. Students see the names as starting choices.
-- **`Importance`** is `core`, `important` or `brief`. The app parses it and then **uses it for nothing**: sampling ignores it and so does the grade. The PML prompt does not mention it, so the tutor sees it only as text.
+- **`Importance`** was a line under each heading (`core`, `important` or `brief`). The app parses it if it is there and then **uses it for nothing**: sampling and the grade ignore it, and the PML prompt does not mention it. The contract drops it, and L01's brief still has it, harmlessly.
 - **`- **Load-bearing:**`**, in *Lecture at a glance*, names the topics the lecture exists to build. It too is only text, but [the PML prompt tells the tutor to prefer those topics](https://github.com/opherdonchin/lecture-bot/blob/40eea206f12a07a5b72c5b0a21810c85f16dccce/prompts/pml_tutor_prompt.md#L38) when choosing where to go next. Nothing guarantees a session reaches them.
 
 ## Why a topic list can be in the config
 
 The `topics` list in `lecture_config.json` is a **copy** of the brief's headings, not a separate decision. The Statistics pipeline writes it: the [admin upload](https://github.com/opherdonchin/lecture-bot/blob/40eea206f12a07a5b72c5b0a21810c85f16dccce/app/admin_workflow.py#L228-L239) and the [build script](https://github.com/opherdonchin/lecture-bot/blob/40eea206f12a07a5b72c5b0a21810c85f16dccce/scripts/build_lecture_package.py#L245-L270). The agent that built PML's L01 did the same.
 
-Because the app prefers the copy, editing a brief without updating the copy leaves sessions running on the old topics, with no error. That is why `check-lecture` rejects a list that disagrees with the brief, and why the PML recipe says not to write one.
+Because the app prefers the copy, editing a brief without updating the copy leaves sessions running on the old topics, with no error. That is why `check-lecture` rejects a list that disagrees with the brief, and why the contract says not to write one.
 
 ## Where the files are
 
@@ -72,7 +73,7 @@ Because the app prefers the copy, editing a brief without updating the copy leav
 There are two routes.
 
 - **Statistics: the admin pipeline.** The researcher uploads sources to the admin page, which builds the package. See the [README's *Lecture Packages*](https://github.com/opherdonchin/lecture-bot/blob/40eea206f12a07a5b72c5b0a21810c85f16dccce/README.md#L167).
-- **PML: an agent, proposed in [PR #41](https://github.com/opherdonchin/lecture-bot/pull/41).** The agent follows the recipe and builds the package locally. `check-lecture` loads it with the student app's own loader. `push-lecture` then copies only the files the app reads to the server, always switched off.
+- **PML: an agent, proposed in [PR #41](https://github.com/opherdonchin/lecture-bot/pull/41).** The agent reads the contract its course's prompt declares, follows the recipe and builds the package locally. `check-lecture` loads it with the student app's own loader and compares the declared contract with the prompt's. `push-lecture` then copies only the files the app reads to the server, always switched off.
 
 On either route, a lecture is switched on by the "active" box on its [admin page](https://github.com/opherdonchin/lecture-bot/blob/40eea206f12a07a5b72c5b0a21810c85f16dccce/app/admin_main.py#L786-L798). Students can see it as soon as that is saved.
 
@@ -84,7 +85,7 @@ The package separates what changes every lecture from the code, which does not. 
 
 - [`app/lecture_loader.py`](https://github.com/opherdonchin/lecture-bot/blob/40eea206f12a07a5b72c5b0a21810c85f16dccce/app/lecture_loader.py): the loader.
 - [`example_content/`](https://github.com/opherdonchin/lecture-bot/tree/40eea206f12a07a5b72c5b0a21810c85f16dccce/example_content): a public example package.
-- Related: [[Concept-course-instance]], [[Concept-accounts-and-permissions]], [[Guide-scripts-and-tasks]].
+- Related: [[Concept-tutor-contracts]], [[Concept-course-instance]], [[Concept-accounts-and-permissions]], [[Guide-scripts-and-tasks]].
 
 ## Sources
 
