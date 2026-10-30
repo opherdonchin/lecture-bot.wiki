@@ -8,6 +8,7 @@
 - [[Concept-code-checkout]]
 - [[Concept-course-instance]]
 - [[Concept-lecture-package]]
+- [[Concept-tutor-contracts]]
 - [[Concept-tutor-json-replies]]
 
 **Process**
