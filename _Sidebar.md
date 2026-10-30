@@ -9,6 +9,7 @@
 - [[Concept-course-instance]]
 - [[Concept-lecture-package]]
 - [[Concept-tutor-contracts]]
+- [[Concept-lecture-handshake]]
 - [[Concept-tutor-json-replies]]
 
 **Process**
