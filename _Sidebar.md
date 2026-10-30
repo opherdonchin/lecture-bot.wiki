@@ -7,6 +7,7 @@
 - [[Concept-accounts-and-permissions]]
 - [[Concept-code-checkout]]
 - [[Concept-course-instance]]
+- [[Concept-lecture-package]]
 - [[Concept-tutor-json-replies]]
 
 **Process**
