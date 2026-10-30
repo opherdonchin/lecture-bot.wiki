@@ -34,7 +34,7 @@ Neither says what is inside the lecture material. The backend contract only [nam
 
 This did not matter while lecture-bot's own pipeline produced the material. It matters once local agents do ([scope issue #40](https://github.com/opherdonchin/lecture-bot/issues/40)), because they have to know what the prompt expects.
 
-**[Scope issue #43](https://github.com/opherdonchin/lecture-bot/issues/43), proposed and not approved,** would add a third contract for this, `docs/lecture_package_contract.md`. The prompt and the package would each declare it, and `check-lecture` would compare them. It would not exist until that scope is approved and merged.
+**[Scope issue #43](https://github.com/opherdonchin/lecture-bot/issues/43), approved, adds lecture package contracts for this ([PR #44](https://github.com/opherdonchin/lecture-bot/pull/44), not yet merged).** Each tutor prompt has its own. The prompt and the package each declare it, and `check-lecture` compares them. They are fulfilled because agents read them, and they describe the sort of information a tutor expects, not the content. [Concept-lecture-package](https://github.com/opherdonchin/lecture-bot/wiki/Concept-lecture-package) explains them.
 
 ## Why we need it
 
