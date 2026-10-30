@@ -5,30 +5,35 @@
 
 ## The idea
 
-A **lecture package** is the folder of files that tells the tutor everything it knows about one lecture. It is what a course instance (see [[Concept-course-instance]]) keeps in its `lectures/` folder, one folder per lecture, and it is not in the repository because it holds private course material.
-
-The student app needs only:
-
-| File | What it does |
-|---|---|
-| `lecture_config.json` | Title, course, whether students can see the lecture (`active`), and optionally a copy of the topic list. |
-| `rubric.md` | Topics and scoring guidance. For PML this file is a **lecture brief**: one document that replaces both the rubric and the separate lecture context. |
-| Context files | Whatever the course's `lectures/config.json` lists. Statistics lists slides, handout and minutes; PML lists only the instructor's `bot_notes.md`. |
-
-Other files in the folder, such as a transcript or a notebook, are never read by the tutor.
+A **lecture package** is the folder that tells the tutor everything it knows about one lecture. It is what a course instance (see [[Concept-course-instance]]) keeps in its `lectures/` folder, one folder per lecture. It is not in the repository, because it holds private course material.
 
 ## Who decides what a package contains
 
-Four layers decide this, and only the first is enforced in full.
+Five different things decide this, at different levels. Keeping them apart answers most questions about packages. The first three are in the [Lecture Package Contract](https://github.com/opherdonchin/lecture-bot/blob/51b262eea69fdb0affa93d9db7d275274e6df3aa/docs/lecture_package_contract.md) ([PR #44](https://github.com/opherdonchin/lecture-bot/pull/44), not yet merged).
 
-| Layer | What it decides | Where it is written | Who decided | What enforces it |
-|---|---|---|---|---|
-| Code | Which files must exist | [`load_lecture_package`](https://github.com/opherdonchin/lecture-bot/blob/40eea206f12a07a5b72c5b0a21810c85f16dccce/app/lecture_loader.py#L44-L99) | Lecture-bot's code | The student app, when it loads a lecture |
-| [Lecture package contract](https://github.com/opherdonchin/lecture-bot/blob/fa32a6cdfeec8018b4ddaf21b7c6d11e0e09cbc5/docs/lecture_package_contract.md) | The sort of information a tutor expects about a lecture (proposed in [PR #44](https://github.com/opherdonchin/lecture-bot/pull/44), not yet merged) | `docs/lecture_package_contract.md`, which replaces the earlier brief format document | Drafted by agents ([PR #32](https://github.com/opherdonchin/lecture-bot/pull/32), [PR #37](https://github.com/opherdonchin/lecture-bot/pull/37), [PR #44](https://github.com/opherdonchin/lecture-bot/pull/44)); the researcher approved its design in [scope issue #43](https://github.com/opherdonchin/lecture-bot/issues/43) | Agents read it when preparing a prompt or a package. `check-lecture` compares the format each one declares, not the content |
-| Course recipe | Where a course's sources are and what it emphasises, not the package's structure | `~/lecture-bot-instances/<course>/lecture_recipe.md` (private) | Written by an agent under [scope issue #40](https://github.com/opherdonchin/lecture-bot/issues/40); the researcher owns it | Nothing |
-| The lecture itself | Its topics, their importance, what the tutor teaches and how it scores | That lecture's `rubric.md` | The agent, reading the sources; then the researcher | The researcher's review |
+| Level | What it settles | Who decides | Required, or an example? |
+|---|---|---|---|
+| **1. [The app](https://github.com/opherdonchin/lecture-bot/blob/51b262eea69fdb0affa93d9db7d275274e6df3aa/docs/lecture_package_contract.md#1-what-the-app-requires-of-every-package)** | What every package needs in order to run, **whatever the contract** | The code | **Required.** Exact |
+| **2. [Rules for a format](https://github.com/opherdonchin/lecture-bot/blob/51b262eea69fdb0affa93d9db7d275274e6df3aa/docs/lecture_package_contract.md#2-what-makes-a-format-valid)** | What makes any format valid | The researcher, by accepting the contract | **Required** of every format |
+| **3. [A format](https://github.com/opherdonchin/lecture-bot/blob/51b262eea69fdb0affa93d9db7d275274e6df3aa/docs/lecture_package_contract.md#3-format-pml-brief-1)**, such as `pml-brief-1` | The **sorts of information** one tutor prompt expects about a lecture | The researcher, accepting it together with the prompt | The sorts of information are expected. Their wording and layout are **examples**, except for a few named exact items |
+| **4. A course's recipe** | Where that course's sources are, and what it emphasises | The researcher, who owns it | The course's own choices. It can add to a format, not subtract from it |
+| **5. The lecture's content** | Its topics, what is taught, how it is scored | The agent proposes; the researcher reviews | Nothing checks this but the review |
 
-**So lecture-bot's code does not judge content.** A package with well-formed headings and poor content passes every check, and the tutor will use it. The researcher's review is the only check on content, which the researcher has accepted. [Decision 0002](https://github.com/opherdonchin/lecture-bot/pull/45), not yet merged, records this.
+**Level 1: what every package needs, whatever the contract.**
+
+- `lecture_config.json`, valid JSON, and `rubric.md`.
+- Any context file the course's `lectures/config.json` marks required. Statistics lists slides, handout, minutes and optional bot notes; PML lists only bot notes.
+- Topic headings in `rubric.md`. The app would still open a session without them, but it keeps scores only for known topics, so nothing could be scored.
+
+Those headings are the only text inside a package that the code reads.
+
+**Level 2: what makes a format valid.** It has a versioned name. A prompt declares it. It fits level 1. It lists only what the prompt or the backend uses. It describes sorts of information, not content. And it changes with its prompt.
+
+**Level 3: a format.** For PML, this is what the tutor expects to know about the lecture and each topic: what was taught versus intended, the derivation steps, what counts as strong evidence, and so on. The [contract's example layout](https://github.com/opherdonchin/lecture-bot/blob/51b262eea69fdb0affa93d9db7d275274e6df3aa/docs/lecture_package_contract.md#an-example-layout) is what L01 and L02 use. Another layout supplying the same information is equally valid.
+
+**How a format and a recipe differ.** The format says what the tutor needs, and does not depend on where it comes from. The recipe says how to get it from this course's materials: which files, in which repository, with what emphasis. A format belongs to a prompt, and a recipe belongs to a course. An agent reads both.
+
+**The code does not judge content.** A package with well-formed headings and poor content passes every check, and the tutor will use it. The researcher's review is the only check on content, which the researcher has accepted ([decision 0002](https://github.com/opherdonchin/lecture-bot/blob/51b262eea69fdb0affa93d9db7d275274e6df3aa/HILD/decisions/0002-lecture-package-contract.md)).
 
 ## How a brief becomes a session
 
@@ -40,17 +45,12 @@ Four layers decide this, and only the first is enforced in full.
 
 ## The marks inside a brief
 
-A topic in a brief starts like this:
+Some text in a brief is read by the code or the prompt; the rest only needs to say the right thing.
 
-```markdown
-### T2. Core result
-#### Teach
-...
-```
-
-- **`### T<n>. <name>`** is the required heading. [`parse_rubric_topics`](https://github.com/opherdonchin/lecture-bot/blob/40eea206f12a07a5b72c5b0a21810c85f16dccce/app/bot_engine.py#L412-L428) reads the ID and name from it. Students see the names as starting choices.
-- **`Importance`** was a line under each heading (`core`, `important` or `brief`). The app parses it if it is there and then **uses it for nothing**: sampling and the grade ignore it, and the PML prompt does not mention it. The contract drops it, and L01's brief still has it, harmlessly.
-- **`- **Load-bearing:**`**, in *Lecture at a glance*, names the topics the lecture exists to build. It too is only text, but [the PML prompt tells the tutor to prefer those topics](https://github.com/opherdonchin/lecture-bot/blob/40eea206f12a07a5b72c5b0a21810c85f16dccce/prompts/pml_tutor_prompt.md#L38) when choosing where to go next. Nothing guarantees a session reaches them.
+- **Topic headings** (level 1, exact): `### T<n>. <name>`, or `### T<n> — <name>`. [`parse_rubric_topics`](https://github.com/opherdonchin/lecture-bot/blob/51b262eea69fdb0affa93d9db7d275274e6df3aa/app/bot_engine.py#L412-L428) reads each topic's ID and name from them. Students see the names as starting choices.
+- **`- **Load-bearing:**`** (level 3, a convenience): it names the topics the lecture exists to build, and [`check-lecture`](https://github.com/opherdonchin/lecture-bot/blob/51b262eea69fdb0affa93d9db7d275274e6df3aa/scripts/lecture_package.py#L60-L115) shows the line to the researcher to confirm. Without it the check reports none marked and still passes. [The PML prompt tells the tutor to prefer those topics](https://github.com/opherdonchin/lecture-bot/blob/51b262eea69fdb0affa93d9db7d275274e6df3aa/prompts/pml_tutor_prompt.md#L40), but nothing guarantees a session reaches them.
+- **`#### Teach`, `#### Assess`, `**Strong:**` and so on** (level 3, examples): nothing reads these as text. They are one way of laying out the information.
+- **`Importance`** (no longer used): `core`, `important` or `brief` under a heading. The app parses it if it is there and then uses it for nothing, and the PML prompt does not mention it. The contract drops it, and L01's brief still has it, harmlessly.
 
 ## Why a topic list can be in the config
 
