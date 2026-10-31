@@ -1,7 +1,7 @@
 | | |
 |---|---|
 | **Kind** | concept |
-| **Status** | understood |
+| **Status** | needs-review |
 
 ## The idea
 
@@ -38,7 +38,18 @@ Lecture package contract: pml-brief-1
 | Every turn breaks | Refuse while running | Backend contract |
 | A poorer tutor, not a broken one | Refuse when preparing, not while running, since refusing could take a live lecture down | Lecture package contract |
 
-**5. Changing.** A contract and whatever relies on it change in the same pull request, with a new version. Older parts aren't kept working by default: a course that isn't ready stays on its pinned code ([proposed in PR #52](https://github.com/opherdonchin/lecture-bot/pull/52)). So a new version means a real change, not an option.
+**5. Changing.** A contract and whatever relies on it change in the same pull request, with a new version. Older parts aren't kept working by default: a course that isn't ready stays on its pinned code ([`AGENTS.md`, rule 5](https://github.com/opherdonchin/lecture-bot/blob/7835292d5e6eae3ca214ab77a2dd20b1af345737/AGENTS.md#L56-L60)). So a new version means a real change, not an option.
+
+**6. Invalidating.** Some changes always make a contract out of date, and others only might:
+
+| A change to | Backend contract | Lecture package contract |
+|---|---|---|
+| The backend | Invalidates it | |
+| What packages actually supply, in the sorts of information rather than one lecture's content | | Invalidates it |
+| A tutor specification | May invalidate it | May invalidate it |
+| The prompt generator | May invalidate it, if it changes how contracts are specified or what's required of them | Same |
+
+Code can't detect the "may" cases, so [every pull request explanation states whether it violates or invalidates a contract](https://github.com/opherdonchin/lecture-bot/blob/7835292d5e6eae3ca214ab77a2dd20b1af345737/HILD/process.md#presentations). The contracts themselves hold the rule: [backend](https://github.com/opherdonchin/lecture-bot/blob/7835292d5e6eae3ca214ab77a2dd20b1af345737/docs/backend_tutor_contract.md#L9), [lecture package](https://github.com/opherdonchin/lecture-bot/blob/7835292d5e6eae3ca214ab77a2dd20b1af345737/docs/lecture_package_contract.md#L71).
 
 ## Who writes them
 
@@ -78,4 +89,5 @@ Written agreements keep a prompt from silently assuming something another part d
 
 - [PR #38](https://github.com/opherdonchin/lecture-bot/pull/38): the versioned declaration.
 - [Decision 0002](https://github.com/opherdonchin/lecture-bot/blob/e04d2bf7049c3c24ce9f003e3cabaeb72770017b/HILD/decisions/0002-lecture-package-contract.md) and [PR #44](https://github.com/opherdonchin/lecture-bot/pull/44): lecture package contracts.
-- [PR #50](https://github.com/opherdonchin/lecture-bot/pull/50), not merged: makes the package contract required by generation and activation.
+- [PR #50](https://github.com/opherdonchin/lecture-bot/pull/50): makes the package contract required by generation and activation.
+- [PR #52](https://github.com/opherdonchin/lecture-bot/pull/52): the rules on backward compatibility and on stating a change's effect on contracts.
