@@ -1,7 +1,7 @@
 | | |
 |---|---|
 | **Kind** | concept |
-| **Status** | needs-review |
+| **Status** | understood |
 
 ## The idea
 
