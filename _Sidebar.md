@@ -8,6 +8,7 @@
 - [[Concept-code-checkout]]
 - [[Concept-course-instance]]
 - [[Concept-lecture-package]]
+- [[Concept-tutor-architecture]]
 - [[Concept-tutor-contracts]]
 - [[Concept-lecture-handshake]]
 - [[Concept-tutor-json-replies]]

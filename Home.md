@@ -19,7 +19,8 @@ page to `understood`. See the [[Status-board]] for every page's status.
 - [[Concept-tutor-json-replies]]: how the tutor's replies are structured, and why some fail to parse.
 - [[Concept-course-instance]]: one course's settings, data and services, sharing one code checkout.
 - [[Concept-lecture-handshake]]: how an agent or instructor gets what's expected and installs a package, whatever the route.
-- [[Concept-tutor-contracts]]: the backend and specification contracts, the prompt generator, and what they leave uncovered.
+- [[Concept-tutor-architecture]]: the backend, prompt and package, how they work together, and how they're kept in agreement.
+- [[Concept-tutor-contracts]]: what a contract is, how contracts work, and who writes them.
 - [[Concept-lecture-package]]: what a lecture package and a lecture brief are, who decides their contents, and how they reach a session.
 
 ## Process
